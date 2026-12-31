@@ -1,0 +1,27 @@
+class Solution {
+public:
+    int longestConsecutive(vector<int>& nums) {
+
+        unordered_set<int> st(nums.begin(),nums.end());
+        
+        int longest=0;
+
+        for(auto x:st)
+        {
+            
+            if(st.find(x-1)==st.end())
+            {
+                int i=x;
+                int count=1;
+                while(st.find(i+1)!=st.end())
+                {
+                    count++;
+                    i=i+1;
+                }
+                  longest=max(longest,count);
+            }
+        }
+        return longest;
+        
+    }
+};
